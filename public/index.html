@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tomato Live Price</title>
+<style>
+body{font-family:Arial;background:#fff5f5;padding:20px}
+h1{color:#c62828;text-align:center}
+#search{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-bottom:20px;font-size:16px}
+.card{background:white;padding:15px;margin:10px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.price{font-size:24px;color:green;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>Tomato Live Price</h1>
+<p style="text-align:center">Today Tomato Rates - Per Kg</p>
+<input id="search" placeholder="Market peru type chey... Ex: Vijayawada">
+<div id="list">Loading...</div>
+<script>
+function show(listData){
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  for(let i=0;i<listData.length;i++){
+    const item = listData[i];
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = '<h2>' + item.market + '</h2><div class="price">Rs ' + item.tomatoPrice + ' / kg</div><p>Tomato - Today</p>';
+    list.appendChild(div);
+  }
+}
+let allData = [
+  {market: "Koyambedu Market", tomatoPrice: 32},
+  {market: "Vijayawada Rythu Bazar", tomatoPrice: 28},
+  {market: "Hyderabad Madannapet", tomatoPrice: 30},
+  {market: "Bangalore KR Market", tomatoPrice: 35}
+];
+show(allData);
+document.getElementById('search').addEventListener('input', function(e){
+  let q = e.target.value.toLowerCase();
+  let filtered = [];
+  for(let i=0;i<allData.length;i++){
+    if(allData[i].market.toLowerCase().includes(q)){ filtered.push(allData[i]); }
+  }
+  show(filtered);
+});
+</script>
+</body>
+</html>
